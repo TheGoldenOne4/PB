@@ -59,6 +59,7 @@ nav a.inst{background:var(--sky);color:var(--navy)}nav a.inst:hover,nav a.inst:f
 .fam>p{color:var(--mut)}
 .notes{background:var(--surf);border-radius:12px;padding:12px 16px;margin:10px 0 16px;max-width:76ch}
 .tag.u12{background:var(--blue)}
+.tag.u10{background:#5CC8EE;color:#033A54}
 .filt{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
 .filt button{font:700 15px "Wix Madefor Text",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--blue);background:transparent;color:var(--blue);cursor:pointer}
 .filt button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
@@ -100,7 +101,7 @@ footer{background:var(--navy);color:#9fc6d8;font-size:14px;padding:18px max(5vw,
    <svg class="mark" viewBox="0 0 100 100" aria-label="Recruit Ready mark"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fe6f5"/><stop offset="1" stop-color="#3fb4e6"/></linearGradient></defs><circle cx="50" cy="50" r="48" fill="url(#lg)"/><circle cx="50" cy="50" r="48" fill="none" stroke="#fff" stroke-width="3"/><text x="53" y="62" text-anchor="middle" font-family="Wix Madefor Display,sans-serif" font-weight="800" font-size="56" fill="#017DB9">R</text><text x="50" y="59" text-anchor="middle" font-family="Wix Madefor Display,sans-serif" font-weight="800" font-size="56" fill="#fff">R</text><text x="50" y="80" text-anchor="middle" font-family="Wix Madefor Display,sans-serif" font-weight="800" font-size="11" fill="#fff">READY</text></svg>
    <div>
     <h1>Recruit Ready <span>Defensive Playbook</span></h1>
-    <p>Coverages, pre-snap alignments and coverage checks for the 12U and 18U defenses.</p>
+    <p>Coverages, pre-snap alignments and coverage checks for the 10U, 12U and 18U defenses.</p>
    </div>
   </div>
   <nav aria-label="Sections"><a href="#alignments">Pre-snap alignments</a><a href="#coverages">Coverages</a><a href="#checks">Coverage checks</a><a href="#todo">Open questions</a><a href="https://thegoldenone4.github.io/PB/install.html" class="inst">Practice install: 10U, 12U and 18U</a></nav>
@@ -117,13 +118,13 @@ footer{background:var(--navy);color:#9fc6d8;font-size:14px;padding:18px max(5vw,
 
 <main>
 <section class="band" id="alignments"><div class="wrap">
- <div class="sec-head"><h2>Pre-snap alignments</h2><p>Where all seven line up before the snap. Shown against 3x2.</p></div>
+ <div class="sec-head"><h2>Pre-snap alignments</h2><p>Where all seven line up before the snap. Shown against 3x2.</p><p id="al10" hidden><b>10U:</b> Base and Press only.</p></div>
  <div class="notes" style="margin:0 0 22px"><b>Calling strength.</b> Strength goes to the side with the most receivers, and we flip with it. Receivers are numbered from the sideline in: 1S, 2S, 3S on the strong side (4S in a 41 set), 1W, 2W on the weak side. A player in the backfield is the RB. When the receivers are split evenly, strength is to our left.</div>
  <div class="grid" id="alignGrid"><p id="load">Loading plays…</p></div>
 </div></section>
 
 <section class="band" id="coverages" style="padding-top:0"><div class="wrap">
- <div class="sec-head"><h2>Coverages</h2><p>Every call, drawn against each formation and route concept it has to handle. Tap a diagram to see it full size.</p><div class="filt" role="group" aria-label="Show calls for"><button id="lvAll" data-f="all" aria-pressed="true">Both teams</button><button id="lv12" data-f="12U" aria-pressed="false">12U</button><button id="lv18" data-f="18U" aria-pressed="false">18U</button></div></div>
+ <div class="sec-head"><h2>Coverages</h2><p>Every call, drawn against each formation and route concept it has to handle. Tap a diagram to see it full size.</p><div class="filt" role="group" aria-label="Show calls for"><button id="lvAll" data-f="all" aria-pressed="true">All teams</button><button id="lv10" data-f="10U" aria-pressed="false">10U</button><button id="lv12" data-f="12U" aria-pressed="false">12U</button><button id="lv18" data-f="18U" aria-pressed="false">18U</button></div></div>
  <div id="covList"></div>
 </div></section>
 
@@ -165,7 +166,8 @@ const FAMS=[
  {g:'Combo coverages'},
  {f:'Combo',fam:'Combo',lv:'18',d:'Half 2 Man (LA), half Slide.'}
 ];
-const LV=x=>x.lv==='18'?['18U']:['12U','18U'];
+const U10=['LA','Oakland','Toronto','Cobra','Robber'],A10=['Base','Press'];
+const LV=x=>x.lv==='18'?['18U']:[...(U10.includes(x.f)?['10U']:[]),'12U','18U'];
 const CHECKS=[['4x1 (41)','Diamond','Slide','4x1 (Diamond)'],['2x2, RB to strength (22)','Triangle','Slide','2x2 Back Heavy'],['2x2, RB away from strength (22)','Triangle','Slide','2x2 Back Light'],['3x1 Heavy (31 Heavy)','Diamond','Slide','3x1 Back Heavy'],['3x1 Lite (31 Lite)','Play it','Slide','3x1 Back Light'],['Motion to 23','LA','Slide','Motion to 23, check LA']];
 const ALIGN=['Base','Flat Top','Stack','Press','Stack Press','Show','Cloud'];
 const COL={r:'#ffffff',c:'#5CC8EE',h:'#FF7B72',m:'#FFD166',s:'#4BE0B0'};
@@ -226,11 +228,11 @@ function build(P){
  mount(document.querySelector('#heroFig svg'),find('Slide','3x2'));
  const groups={};FAMS.filter(x=>x.f&&!x.alt).forEach(x=>{const g=/Man|Cover 1|Robber/.test(x.fam)?'Man':x.fam;(groups[g]??=[]).push(x)});
  document.getElementById('sheet').innerHTML=Object.entries(groups).map(([g,xs])=>`<div class="tile"><b>${esc(g)}</b>${xs.map(x=>`<a href="#${slug(x.f)}">${esc(x.f)}</a>${g==='Man'?`<small>${esc(x.fam)}</small>`:''}${g==='Combo'?'<small>Half LA, half Slide</small>':''}${x.lv==='18'?'<small>18U only</small>':''}`).join('')}</div>`).join('');
- document.getElementById('alignGrid').innerHTML=ALIGN.map(t=>find('Shells',t)).filter(Boolean).map(p=>card(p,p.t+' alignment')).join('');
+ document.getElementById('alignGrid').innerHTML=ALIGN.map(t=>find('Shells',t)).filter(Boolean).map(p=>card(p,p.t+' alignment').replace('<figure class="card"',`<figure class="card" data-a="${esc(p.t)}"`)).join('');
  document.getElementById('covList').innerHTML=FAMS.map(x=>{
   if(x.g)return `<p class="grp">${esc(x.g)}</p>`;
   const ps=by(x.f);
-  return `<section class="fam" id="${slug(x.f)}" data-lv="${x.alt?'12U 18U':LV(x).join(' ')}"><div class="fam-h"><h3>${esc(x.f)}</h3><span class="tag ${x.alt?'alt':''}">${esc(x.fam)}</span>${x.alt?'':LV(x).map(l=>`<span class="tag lv${l==='12U'?' u12':''}">${l}</span>`).join('')}<span class="tag alt">${ps.length} ${ps.length===1?'diagram':'diagrams'}</span></div>${x.d?`<p>${esc(x.d)}</p>`:''}${x.n?`<div class="notes">${esc(x.n)}</div>`:''}<div class="grid">${ps.map(p=>card(p,x.f+': '+p.t)).join('')}</div></section>`}).join('');
+  return `<section class="fam" id="${slug(x.f)}" data-lv="${x.alt?'12U 18U':LV(x).join(' ')}"><div class="fam-h"><h3>${esc(x.f)}</h3><span class="tag ${x.alt?'alt':''}">${esc(x.fam)}</span>${x.alt?'':LV(x).map(l=>`<span class="tag lv${l==='12U'?' u12':l==='10U'?' u10':''}">${l}</span>`).join('')}<span class="tag alt">${ps.length} ${ps.length===1?'diagram':'diagrams'}</span></div>${x.d?`<p>${esc(x.d)}</p>`:''}${x.n?`<div class="notes">${esc(x.n)}</div>`:''}<div class="grid">${ps.map(p=>card(p,x.f+': '+p.t)).join('')}</div></section>`}).join('');
  document.getElementById('checkRows').innerHTML=CHECKS.map(c=>`<tr><td>${esc(c[0])}</td><td><b>${esc(c[1])}</b></td><td><a href="#chk-${slug(c[3])}">${esc(c[2]+' '+c[3])}</a></td></tr>`).join('');
  document.getElementById('checkGrid').innerHTML=CHECKS.map(c=>{const p=find(c[2],c[3]);return p?card(p,c[0]+': '+c[1],'chk-'+slug(c[3])):''}).join('');
  document.querySelectorAll('.card svg').forEach(s=>{const b=s.closest('button');mount(s,LIST[+b.dataset.i].pl)});
@@ -239,6 +241,8 @@ function build(P){
 const fb=document.querySelectorAll('.filt button');
 fb.forEach(b=>b.addEventListener('click',()=>{fb.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const f=b.dataset.f;
  document.querySelectorAll('.fam').forEach(s=>{s.hidden=f!=='all'&&!s.dataset.lv.split(' ').includes(f)});
+ document.querySelectorAll('#alignGrid .card').forEach(c=>{c.hidden=f==='10U'&&!A10.includes(c.dataset.a)});
+ const an=document.getElementById('al10');if(an)an.hidden=f!=='10U';
  document.querySelectorAll('.grp').forEach(g=>{let n=g.nextElementSibling,any=false;while(n&&!n.classList.contains('grp')){if(!n.hidden)any=true;n=n.nextElementSibling}g.hidden=!any})}));
 fetch('plays.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(build).catch(e=>{const l=document.getElementById('load');if(l)l.textContent='The plays could not load ('+e.message+'). Reload the page to try again.'});
 }
