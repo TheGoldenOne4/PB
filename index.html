@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recruit Ready Defensive Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;700;800&family=Wix+Madefor+Text:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday team document: Coach Adam's binder, clear for 12U, deep enough for 18U
+   IDEA the printed Recruit Ready playbook: navy field diagrams, one tab per call, call sheet up front
+   PICTURE Adam's own plays redrawn on a navy field, defenders as role-coloured triangles, routes in white
+   COLOUR Recruit Ready navy #033A54 bands, brand blue #017DB9, logo sky #5CC8EE, white; role colours on the field
+   TYPE Wix Madefor Display 800 (the academy site's face) + Wix Madefor Text
+   LAYOUT navy masthead, base play full width, call sheet tiles; then alignments, coverages by family, checks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04141f);--ink:light-dark(#231F20,#eaf4f9);--mut:light-dark(#4f5b63,#9fb6c4);--surf:light-dark(#eef6fa,#0a2333);--line:light-dark(#cfe0ea,#1b3a4e);--blue:light-dark(#017DB9,#5CC8EE);--navy:#033A54;--sky:#5CC8EE;--rule:light-dark(#033A54,#5CC8EE)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Wix Madefor Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Wix Madefor Display",system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.4vw,52px);text-transform:uppercase}
+h2{font-size:clamp(28px,3.6vw,38px);text-transform:uppercase}
+h3{font-size:clamp(24px,2.6vw,30px)}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--blue)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mast{background:var(--navy);color:#fff;padding-bottom:12px}
+.top{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.mark{width:84px;height:84px;flex:none}
+.top p{color:#cfe8f3;margin:8px 0 0}
+.top h1 span{color:var(--sky)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}
+nav a{color:#fff;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.08);min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--sky);color:var(--navy);outline:none}
+.hero{background:var(--navy);padding-top:8px}
+.fig{position:relative;aspect-ratio:2/1;border-radius:12px;overflow:hidden;background:#05466a}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .fig{max-height:620px}
+.cap{display:flex;gap:10px 18px;flex-wrap:wrap;justify-content:space-between;color:#cfe8f3;font-size:15px;margin-top:12px}
+.key{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center}
+.key i{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin-top:26px}
+.tile{background:rgba(255,255,255,.07);border-radius:12px;padding:14px 16px;color:#fff}
+.tile b{display:block;font-family:"Wix Madefor Display",sans-serif;font-size:14px;color:#9fd9ee;font-weight:700;margin-bottom:6px}
+.tile a{color:#fff;font-weight:700;font-size:17px;text-decoration:none;display:block;padding:3px 0}
+.tile a:hover,.tile a:focus-visible{color:var(--sky);text-decoration:underline}
+.tile small{display:block;color:#b9d4e1;font-size:14px;margin-top:-2px;margin-bottom:4px}
+.sec-head{border-top:6px solid var(--rule);padding-top:18px;margin-bottom:22px}
+.sec-head p{color:var(--mut);margin:8px 0 0}
+.fam{margin:44px 0 0}
+.fam-h{display:flex;gap:10px 14px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.tag{font:700 14px "Wix Madefor Text",sans-serif;padding:4px 10px;border-radius:999px;background:var(--navy);color:#fff;letter-spacing:0}
+.tag.alt{background:transparent;color:var(--mut);border:1.5px solid var(--line)}
+.fam>p{color:var(--mut)}
+.notes{background:var(--surf);border-radius:12px;padding:12px 16px;margin:10px 0 16px;max-width:76ch}
+.tag.u12{background:var(--blue)}
+.filt{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.filt button{font:700 15px "Wix Madefor Text",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--blue);background:transparent;color:var(--blue);cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.filt button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.fam[hidden],.grp[hidden]{display:none}
+.grp{font:800 15px "Wix Madefor Display",sans-serif;color:var(--blue);margin:52px 0 -24px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:18px}
+.card{background:var(--surf);border-radius:14px;padding:12px;margin:0}
+.card button{all:unset;display:block;width:100%;cursor:zoom-in;border-radius:12px}
+.card button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.card figcaption{display:flex;justify-content:space-between;gap:10px;padding:10px 4px 2px;font-weight:700}
+.card figcaption span{color:var(--mut);font-weight:600;font-size:14px;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:700;color:var(--mut);font-size:14px}
+td b{font-family:"Wix Madefor Display",sans-serif}
+.scroll{overflow-x:auto}
+.rules{font-size:15px;margin-top:6px}.rules td{padding:6px 4px}.rules td:first-child{font-weight:800;color:var(--blue);white-space:nowrap;width:3em}.rules tr:last-child td{border-bottom:0}
+.ask{background:var(--navy);color:#fff}
+.ask h2{color:#fff}
+.ask ol{max-width:72ch;padding-left:22px;margin:16px 0 0}
+.ask li{margin-bottom:8px}
+#load{color:var(--mut)}
+.ov{position:fixed;inset:0;background:rgba(2,20,31,.92);display:none;align-items:center;justify-content:center;padding:16px;z-index:10;flex-direction:column;gap:12px}
+.ov.on{display:flex}
+.ov .fig{width:min(100%,1200px,calc((100vh - 120px)*2))}
+.ov-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;width:min(100%,1200px);color:#fff;font-weight:700;flex-wrap:wrap}
+.ov-bar button{font:700 15px "Wix Madefor Text",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--sky);background:transparent;color:#fff;cursor:pointer}
+.ov-bar button:focus-visible{outline:3px solid #fff}
+footer{background:var(--navy);color:#9fc6d8;font-size:14px;padding:18px max(5vw,16px)}
+@media(max-width:600px){.mark{width:64px;height:64px}table{font-size:14px}th,td{padding:8px 4px}}
+@media print{nav,.ov{display:none}.card,.fam-h{break-inside:avoid}body{background:#fff;color:#231F20}}
+</style>
+</head>
+<body>
+<header class="band mast">
+ <div class="wrap">
+  <div class="top">
+   <svg class="mark" viewBox="0 0 100 100" aria-label="Recruit Ready mark"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fe6f5"/><stop offset="1" stop-color="#3fb4e6"/></linearGradient></defs><circle cx="50" cy="50" r="48" fill="url(#lg)"/><circle cx="50" cy="50" r="48" fill="none" stroke="#fff" stroke-width="3"/><text x="53" y="62" text-anchor="middle" font-family="Wix Madefor Display,sans-serif" font-weight="800" font-size="56" fill="#017DB9">R</text><text x="50" y="59" text-anchor="middle" font-family="Wix Madefor Display,sans-serif" font-weight="800" font-size="56" fill="#fff">R</text><text x="50" y="80" text-anchor="middle" font-family="Wix Madefor Display,sans-serif" font-weight="800" font-size="11" fill="#fff">READY</text></svg>
+   <div>
+    <h1>Recruit Ready <span>Defensive Playbook</span></h1>
+    <p>Coverages, pre-snap alignments and coverage checks for the 12U and 18U defenses.</p>
+   </div>
+  </div>
+  <nav aria-label="Sections"><a href="#alignments">Pre-snap alignments</a><a href="#coverages">Coverages</a><a href="#checks">Coverage checks</a><a href="#todo">Open questions</a></nav>
+ </div>
+</header>
+
+<section class="band hero" aria-label="Base call and call sheet">
+ <div class="wrap">
+  <div class="fig" id="heroFig"><svg role="img" aria-label="Slide against 3x2"></svg></div>
+  <div class="cap"><span>Base call: Slide vs 3x2</span><span class="key"><span><i style="background:#5CC8EE"></i>Corners</span><span><i style="background:#FF7B72"></i>Hooks</span><span><i style="background:#FFD166"></i>Mike</span><span><i style="background:#4BE0B0"></i>Safeties</span><span><i style="border:2px solid #fff;border-radius:50%"></i>Offense and routes</span><span>1S 2S 3S strong side, 1W 2W weak side</span></span></div>
+  <div class="sheet" id="sheet"></div>
+ </div>
+</section>
+
+<main>
+<section class="band" id="alignments"><div class="wrap">
+ <div class="sec-head"><h2>Pre-snap alignments</h2><p>Where all seven line up before the snap. Shown against 3x2.</p></div>
+ <div class="notes" style="margin:0 0 22px"><b>Calling strength.</b> Strength goes to the side with the most receivers, and we flip with it. Receivers are numbered from the sideline in: 1S, 2S, 3S on the strong side (4S in a 41 set), 1W, 2W on the weak side. A player in the backfield is the RB. When the receivers are split evenly, strength is to our left.</div>
+ <div class="grid" id="alignGrid"><p id="load">Loading plays…</p></div>
+</div></section>
+
+<section class="band" id="coverages" style="padding-top:0"><div class="wrap">
+ <div class="sec-head"><h2>Coverages</h2><p>Every call, drawn against each formation and route concept it has to handle. Tap a diagram to see it full size.</p><div class="filt" role="group" aria-label="Show calls for"><button id="lvAll" data-f="all" aria-pressed="true">Both teams</button><button id="lv12" data-f="12U" aria-pressed="false">12U</button><button id="lv18" data-f="18U" aria-pressed="false">18U</button></div></div>
+ <div id="covList"></div>
+</div></section>
+
+<section class="band" id="checks" style="padding-top:0"><div class="wrap">
+ <div class="sec-head"><h2>Coverage checks</h2><p>How Slide adjusts to what the offense shows. Slide is 18U only. Against 4x1 (41), Slide is the only coverage that adjusts to Diamond. Every other coverage plays it. The defensive coordinator makes every call, including checks, by signal from the sideline.</p></div>
+ <div class="scroll"><table><thead><tr><th>Offense shows</th><th>Slide checks to</th><th>Diagram</th></tr></thead><tbody id="checkRows"></tbody></table></div>
+ <div class="grid" id="checkGrid" style="margin-top:24px"></div>
+</div></section>
+
+<section class="band ask" id="todo"><div class="wrap">
+ <h2>Open questions for Coach Adam</h2>
+ <ol>
+  <li>The rules for each player in each call: what they key and what they do.</li>
+  <li>Toronto (Tampa), Yellow Switch and Show Trap 6 were redrawn from the handwritten pages. Check the spots and depths.</li>
+ </ol>
+</div></section>
+</main>
+<footer>Recruit Ready Sports Academy, Winnipeg. Defensive playbook, 2026–27.</footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Diagram full size">
+ <div class="ov-bar"><span id="ovT"></span><span><button id="ovP">Previous</button> <button id="ovN">Next</button> <button id="ovX">Close</button></span></div>
+ <div class="fig" id="ovFig"><svg></svg></div>
+</div>
+
+<script>
+{
+const FAMS=[
+ {g:'Zone coverages'},
+ {f:'Slide',fam:'Cover 4',lv:'18',d:'Base call. Adjusts by formation: see Coverage checks.'},
+ {f:'Yellow',fam:'Cover 3',d:'Base coverage. Cover 3.',n:'Yellow Switch: M and WH cross over and exchange zones. Your handwritten Switch page also has FS filling the space late.'},
+ {f:'Yellow Rotate',fam:'Cover 3',d:'Cover 3 with the rotation.'},
+ {f:'Toronto',fam:'Cover 2',lv:'both',d:'Cover 2, also called Tampa. Two deep halves, M on a middle read.'},
+ {g:'Man coverages'},
+ {f:'LA',fam:'2 Man',d:'Two-deep man.'},
+ {f:'Oakland',fam:'Cover 1 / Robber',d:'Man with a robber. Lines up in Base, except M and WH play outside leverage. FS comes down as the robber.'},
+ {f:'Robber',fam:'Double Robber',d:'Red zone call.'},
+ {g:'Pressures'},
+ {f:'Cobra',fam:'Pressure',d:'Shown from the Show alignment. M and FS blitz, everyone else plays man.'},
+ {f:'Trap 6',fam:'Pressure',d:'From the Show look.',n:'M pressures the QB. SS is out first underneath, FS is out second to the deep middle.'},
+ {g:'Combo coverages'},
+ {f:'Combo',fam:'Combo',lv:'18',d:'Half 2 Man (LA), half Slide.'}
+];
+const LV=x=>x.lv==='18'?['18U']:['12U','18U'];
+const CHECKS=[['4x1 (41)','Diamond','Slide','4x1 (Diamond)'],['2x2, RB to strength (22)','Triangle','Slide','2x2 Back Heavy'],['2x2, RB away from strength (22)','Triangle','Slide','2x2 Back Light'],['3x1 Heavy (31 Heavy)','Diamond','Slide','3x1 Back Heavy'],['3x1 Lite (31 Lite)','Play it','Slide','3x1 Back Light'],['Motion to 23','LA','Slide','Motion to 23, check LA']];
+const ALIGN=['Base','Flat Top','Stack','Press','Stack Press','Show','Cloud'];
+const COL={r:'#ffffff',c:'#5CC8EE',h:'#FF7B72',m:'#FFD166',s:'#4BE0B0'};
+const ROLE={SC:'c',WC:'c',SH:'h',WH:'h',M:'m',SS:'s',FS:'s'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+let uid=0;
+const WR=['X','Z','Y','H','F'];
+function labels(pl){
+ if(pl.lab)return pl.lab;
+ const q=pl.p.find(a=>a[0]==='Q'),sc=pl.p.find(a=>a[0]==='SC'),rec=pl.p.filter(a=>WR.includes(a[0]));
+ const back=rec.filter(a=>q&&Math.abs(a[1]-q[1])<4.5&&a[2]<=q[2]+1.5),wr=rec.filter(a=>!back.includes(a));
+ const L=wr.filter(a=>a[1]<0),R=wr.filter(a=>a[1]>=0);
+ const strong=L.length===R.length?'L':(L.length>R.length?'L':'R');
+ const o={};
+ [['L',L],['R',R]].forEach(([side,arr])=>arr.slice().sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])||b[2]-a[2]).forEach((a,i)=>o[a[0]]=(i+1)+(side===strong?'S':'W')));
+ back.forEach(a=>o[a[0]]='RB');
+ return pl.lab=o;
+}
+function draw(svg,pl){
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H||!pl)return;
+ const k=Math.min(W/53.3,H/27),ox=W/2,oy=(H-27*k)/2+7*k,X=x=>ox+x*k,Y=y=>oy+y*k,id='m'+(++uid);
+ const r=Math.max(10,Math.min(16,k*1.1)),fs=Math.max(11,Math.min(15,r*.95)),sw=Math.max(1.6,Math.min(2.6,k*.2));
+ let h=`<defs>${Object.entries(COL).map(([c,v])=>`<marker id="${id}${c}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${v}"/></marker>`).join('')}</defs><rect width="${W}" height="${H}" fill="#05466a"/>`;
+ for(let y=-5;y<=20;y+=5)h+=`<line x1="0" x2="${W}" y1="${Y(y)}" y2="${Y(y)}" stroke="rgba(255,255,255,${y?0.13:0})" stroke-width="1.5"/>`;
+ for(let y=-7;y<=20;y++)[-8.9,8.9].forEach(x=>h+=`<line x1="${X(x)-3}" x2="${X(x)+3}" y1="${Y(y)}" y2="${Y(y)}" stroke="rgba(255,255,255,.2)"/>`);
+ h+=`<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="#5CC8EE" stroke-width="2" opacity=".75"/>`;
+ (pl.z||[]).forEach(z=>{const c=COL[z[0]];h+=`<ellipse cx="${X(z[1])}" cy="${Y(z[2])}" rx="${z[3]*k}" ry="${z[4]*k}" fill="${c}" fill-opacity=".16" stroke="${c}" stroke-opacity=".7" stroke-width="1.5"/>`;
+  if(z[5]&&z[3]*2*k>z[5].length*fs*.6+8)h+=`<text x="${X(z[1])}" y="${Y(z[2]+z[4])-fs*.5}" text-anchor="middle" fill="#fff" fill-opacity=".85" font-size="${fs}" font-weight="700">${esc(z[5])}</text>`});
+ h+=`<g transform="translate(${ox} ${oy}) scale(${k/10})">`+pl.g.map(g=>g[1]===2?`<path d="${g[2]}" fill="${COL[g[0]]}" fill-opacity=".2" stroke="${COL[g[0]]}" stroke-opacity=".7" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`:g[1]?`<path d="${g[2]}" fill="${COL[g[0]]}"/>`:`<path d="${g[2]}" fill="none" stroke="${COL[g[0]]}" stroke-width="${sw}" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>`).join('')+'</g>';
+ (pl.a||[]).forEach(a=>{const c=a[0];h+=`<line x1="${X(a[1])}" y1="${Y(a[2])}" x2="${X(a[3])}" y2="${Y(a[4])}" stroke="${COL[c]}" stroke-width="${sw}" ${a[5]?'stroke-dasharray="5 4"':''} marker-end="url(#${id}${c})"/>`;
+  if(a[6])h+=`<text x="${X((a[1]+a[3])/2)}" y="${Y((a[2]+a[4])/2)-fs*.7}" text-anchor="middle" fill="#fff" font-size="${fs}" font-weight="700" paint-order="stroke" stroke="#05466a" stroke-width="4">${esc(a[6])}</text>`});
+ const lb=labels(pl);
+ pl.p.forEach(p=>{const [t0,x,y]=p,t=lb[t0]||t0,cx=X(x),cy=Y(y),ro=ROLE[t0];
+  if(!ro){h+=t==='C'?`<rect x="${cx-r*.8}" y="${cy-r*.8}" width="${r*1.6}" height="${r*1.6}" fill="#05466a" stroke="#fff" stroke-width="1.8"/>`:`<circle cx="${cx}" cy="${cy}" r="${r*.85}" fill="#05466a" stroke="#fff" stroke-width="1.8"/>`;
+   h+=`<text x="${cx}" y="${cy+fs*.35}" text-anchor="middle" fill="#fff" font-size="${t.length>1?fs*.74:fs*.9}" font-weight="700">${esc(t)}</text>`}
+  else{const R=r*1.25;h+=`<path d="M${cx} ${cy-R}L${cx+R*.95} ${cy+R*.62}L${cx-R*.95} ${cy+R*.62}Z" fill="${COL[ro]}" stroke="#033A54" stroke-width="1.5" stroke-linejoin="round"/><text x="${cx}" y="${cy+R*.42}" text-anchor="middle" fill="#033A54" font-size="${t.length>1?fs*.82:fs}" font-weight="800">${esc(t)}</text>`}});
+ svg.innerHTML=h;
+}
+const ro=new ResizeObserver(es=>es.forEach(e=>{const s=e.target;draw(s,s._pl)}));
+const mount=(svg,pl)=>{svg._pl=pl;ro.observe(svg);draw(svg,pl)};
+const LIST=[];let cur=0;
+const card=(pl,label,id)=>{const i=LIST.push({pl,label})-1;return `<figure class="card"${id?` id="${id}"`:''}><button data-i="${i}" aria-label="Open ${esc(label)} full size"><div class="fig"><svg role="img" aria-label="${esc(label)}"></svg></div></button><figcaption>${esc(pl.t)}${pl.hand?'<span>From handwritten page</span>':''}</figcaption>${pl.rules?`<table class="rules">${pl.rules.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>`:''}</figure>`};
+const ov=document.getElementById('ov'),ovs=document.querySelector('#ovFig svg'),ovT=document.getElementById('ovT');
+let lastBtn=null;
+const show=i=>{cur=(i+LIST.length)%LIST.length;ovT.textContent=LIST[cur].label;mount(ovs,LIST[cur].pl)};
+const open=(i,btn)=>{lastBtn=btn;ov.classList.add('on');show(i);document.getElementById('ovX').focus()};
+const close=()=>{ov.classList.remove('on');lastBtn&&lastBtn.focus()};
+document.getElementById('ovX').addEventListener('click',close);
+document.getElementById('ovN').addEventListener('click',()=>show(cur+1));
+document.getElementById('ovP').addEventListener('click',()=>show(cur-1));
+ov.addEventListener('click',e=>{if(e.target===ov)close()});
+document.addEventListener('keydown',e=>{if(!ov.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+document.addEventListener('click',e=>{const b=e.target.closest('.card button');if(b)open(+b.dataset.i,b)});
+function build(P){
+ const by=f=>P.filter(p=>p.f===f);
+ const find=(f,t)=>P.find(p=>p.f===f&&p.t===t);
+ mount(document.querySelector('#heroFig svg'),find('Slide','3x2'));
+ const groups={};FAMS.filter(x=>x.f&&!x.alt).forEach(x=>{const g=/Man|Cover 1|Robber/.test(x.fam)?'Man':x.fam;(groups[g]??=[]).push(x)});
+ document.getElementById('sheet').innerHTML=Object.entries(groups).map(([g,xs])=>`<div class="tile"><b>${esc(g)}</b>${xs.map(x=>`<a href="#${slug(x.f)}">${esc(x.f)}</a>${g==='Man'?`<small>${esc(x.fam)}</small>`:''}${g==='Combo'?'<small>Half LA, half Slide</small>':''}${x.lv==='18'?'<small>18U only</small>':''}`).join('')}</div>`).join('');
+ document.getElementById('alignGrid').innerHTML=ALIGN.map(t=>find('Shells',t)).filter(Boolean).map(p=>card(p,p.t+' alignment')).join('');
+ document.getElementById('covList').innerHTML=FAMS.map(x=>{
+  if(x.g)return `<p class="grp">${esc(x.g)}</p>`;
+  const ps=by(x.f);
+  return `<section class="fam" id="${slug(x.f)}" data-lv="${x.alt?'12U 18U':LV(x).join(' ')}"><div class="fam-h"><h3>${esc(x.f)}</h3><span class="tag ${x.alt?'alt':''}">${esc(x.fam)}</span>${x.alt?'':LV(x).map(l=>`<span class="tag lv${l==='12U'?' u12':''}">${l}</span>`).join('')}<span class="tag alt">${ps.length} ${ps.length===1?'diagram':'diagrams'}</span></div>${x.d?`<p>${esc(x.d)}</p>`:''}${x.n?`<div class="notes">${esc(x.n)}</div>`:''}<div class="grid">${ps.map(p=>card(p,x.f+': '+p.t)).join('')}</div></section>`}).join('');
+ document.getElementById('checkRows').innerHTML=CHECKS.map(c=>`<tr><td>${esc(c[0])}</td><td><b>${esc(c[1])}</b></td><td><a href="#chk-${slug(c[3])}">${esc(c[2]+' '+c[3])}</a></td></tr>`).join('');
+ document.getElementById('checkGrid').innerHTML=CHECKS.map(c=>{const p=find(c[2],c[3]);return p?card(p,c[0]+': '+c[1],'chk-'+slug(c[3])):''}).join('');
+ document.querySelectorAll('.card svg').forEach(s=>{const b=s.closest('button');mount(s,LIST[+b.dataset.i].pl)});
+ if(location.hash){const t=document.getElementById(location.hash.slice(1));t&&t.scrollIntoView()}
+}
+const fb=document.querySelectorAll('.filt button');
+fb.forEach(b=>b.addEventListener('click',()=>{fb.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const f=b.dataset.f;
+ document.querySelectorAll('.fam').forEach(s=>{s.hidden=f!=='all'&&!s.dataset.lv.split(' ').includes(f)});
+ document.querySelectorAll('.grp').forEach(g=>{let n=g.nextElementSibling,any=false;while(n&&!n.classList.contains('grp')){if(!n.hidden)any=true;n=n.nextElementSibling}g.hidden=!any})}));
+fetch('plays.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(build).catch(e=>{const l=document.getElementById('load');if(l)l.textContent='The plays could not load ('+e.message+'). Reload the page to try again.'});
+}
+</script>
+</body>
+</html>
