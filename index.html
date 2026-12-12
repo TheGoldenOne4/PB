@@ -198,7 +198,7 @@ function draw(svg,pl){
  (pl.z||[]).forEach(z=>{const c=COL[z[0]];h+=`<ellipse cx="${X(z[1])}" cy="${Y(z[2])}" rx="${z[3]*k}" ry="${z[4]*k}" fill="${c}" fill-opacity=".16" stroke="${c}" stroke-opacity=".7" stroke-width="1.5"/>`;
   if(z[5]&&z[3]*2*k>z[5].length*fs*.6+8)h+=`<text x="${X(z[1])}" y="${Y(z[2]+z[4])-fs*.5}" text-anchor="middle" fill="#fff" fill-opacity=".85" font-size="${fs}" font-weight="700">${esc(z[5])}</text>`});
  h+=`<g transform="translate(${ox} ${oy}) scale(${k/10})">`+pl.g.map(g=>g[1]===2?`<path d="${g[2]}" fill="${COL[g[0]]}" fill-opacity=".2" stroke="${COL[g[0]]}" stroke-opacity=".7" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`:g[1]?`<path d="${g[2]}" fill="${COL[g[0]]}"/>`:`<path d="${g[2]}" fill="none" stroke="${COL[g[0]]}" stroke-width="${sw}" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>`).join('')+'</g>';
- (pl.a||[]).forEach(a=>{const c=a[0];h+=`<line x1="${X(a[1])}" y1="${Y(a[2])}" x2="${X(a[3])}" y2="${Y(a[4])}" stroke="${COL[c]}" stroke-width="${sw}" ${a[5]?'stroke-dasharray="5 4"':''} marker-end="url(#${id}${c})"/>`;
+ (pl.a||[]).forEach(a=>{const c=a[0];h+=`<line x1="${X(a[1])}" y1="${Y(a[2])}" x2="${X(a[3])}" y2="${Y(a[4])}" stroke="${COL[c]}" stroke-width="${sw}" ${a[5]?'stroke-dasharray="5 4"':''} ${a[7]?'':`marker-end="url(#${id}${c})"`}/>`;
   if(a[6])h+=`<text x="${X((a[1]+a[3])/2)}" y="${Y((a[2]+a[4])/2)-fs*.7}" text-anchor="middle" fill="#fff" font-size="${fs}" font-weight="700" paint-order="stroke" stroke="#05466a" stroke-width="4">${esc(a[6])}</text>`});
  const lb=labels(pl);
  pl.p.forEach(p=>{const [t0,x,y]=p,t=lb[t0]||t0,cx=X(x),cy=Y(y),ro=ROLE[t0];
