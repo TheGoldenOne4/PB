@@ -57,6 +57,7 @@ nav a.inst{background:var(--sky);color:var(--navy)}nav a.inst:hover,nav a.inst:f
 .tag{font:700 14px "Wix Madefor Text",sans-serif;padding:4px 10px;border-radius:999px;background:var(--navy);color:#fff;letter-spacing:0}
 .tag.alt{background:transparent;color:var(--mut);border:1.5px solid var(--line)}
 .fam>p{color:var(--mut)}
+.pnote{margin:4px 14px 8px;font-weight:600;color:var(--brand,#017DB9)}
 .notes{background:var(--surf);border-radius:12px;padding:12px 16px;margin:10px 0 16px;max-width:76ch}
 .tag.u12{background:var(--blue)}
 .tag.u10{background:#5CC8EE;color:#033A54}
@@ -210,7 +211,7 @@ function draw(svg,pl){
 const ro=new ResizeObserver(es=>es.forEach(e=>{const s=e.target;draw(s,s._pl)}));
 const mount=(svg,pl)=>{svg._pl=pl;ro.observe(svg);draw(svg,pl)};
 const LIST=[];let cur=0;
-const card=(pl,label,id)=>{const i=LIST.push({pl,label})-1;return `<figure class="card"${id?` id="${id}"`:''}><button data-i="${i}" aria-label="Open ${esc(label)} full size"><div class="fig"><svg role="img" aria-label="${esc(label)}"></svg></div></button><figcaption>${esc(pl.t)}${pl.hand?'<span>From handwritten page</span>':''}</figcaption>${pl.rules?`<table class="rules">${pl.rules.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>`:''}</figure>`};
+const card=(pl,label,id)=>{const i=LIST.push({pl,label})-1;return `<figure class="card"${id?` id="${id}"`:''}><button data-i="${i}" aria-label="Open ${esc(label)} full size"><div class="fig"><svg role="img" aria-label="${esc(label)}"></svg></div></button><figcaption>${esc(pl.t)}${pl.hand?'<span>From handwritten page</span>':''}</figcaption>${pl.note?`<p class="pnote">${esc(pl.note)}</p>`:''}${pl.rules?`<table class="rules">${pl.rules.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>`:''}</figure>`};
 const ov=document.getElementById('ov'),ovs=document.querySelector('#ovFig svg'),ovT=document.getElementById('ovT');
 let lastBtn=null;
 const show=i=>{cur=(i+LIST.length)%LIST.length;ovT.textContent=LIST[cur].label;mount(ovs,LIST[cur].pl)};
